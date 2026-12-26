@@ -97,7 +97,6 @@
 - 默认英文；游戏语言为中文时读取 `translations/zh.po`。
 - 建筑名称、简介中的三个建筑名使用原版 `<link>` 链接格式，显示为可点击条目。
 - 缺少某条翻译时自动回退英文。
-- 以后要增加日语等其他语言，只需要在 `资源项目\translations\` 增加对应的 `<语言代码>.po` 文件，不需要改代码。
 
 ---
 
@@ -106,8 +105,6 @@
 - **需求扫描清扫器**：自动化分类，排在原版自动清扫器之后，科技跟随原版自动清扫器。
 - **转播需求装载器**：运输分类，排在原版运输装载器之后，科技跟随原版运输装载器。
 - **分发需求固态筛选器**：运输分类，排在原版固态筛选器之后，科技跟随原版固态筛选器。
-
-新增建筑不替换、不修改原版建筑。
 
 ---
 
@@ -142,19 +139,6 @@ E:\桌面\缺氧mod更好的自动化清扫器供货系统\本地mod
   - `icon_sweeper.png`、`icon_loader.png`、`icon_filter.png`：建造菜单/科技树图标
   - `translations\zh.po`：中文翻译（当前约 46 条）
   - 可选目录：`anim\`、`fonts\`
-  - 如果存在 `游戏资源\`，它只是从游戏提取的原始参考素材，不参与编译、不部署、不要上传。
-
-> 你机器上的 `D:\Users\wani1\Documents\Klei\OxygenNotIncluded\mods\Dev\SupplyRequestRelay` 是**本地开发测试 Mod 的部署副本**，不是源码。源码以 `E:\桌面\缺氧mod更好的自动化清扫器供货系统\本地mod` 为准。
-
-### 为什么 Mod 部署在 D 盘
-
-Windows“文档”目录被重定向到 `D:\Users\wani1\Documents`，缺氧会把存档、日志和 Mod 放在“文档\Klei\OxygenNotIncluded”里。所以 D 盘那个目录是游戏用户数据，不是游戏安装目录。游戏本体仍在：
-
-```text
-F:\Program Files (x86)\Steam\steamapps\common\OxygenNotIncluded
-```
-
----
 
 ## 编译和测试
 
@@ -166,7 +150,7 @@ F:\Program Files (x86)\Steam\steamapps\common\OxygenNotIncluded
 4. 编译成功后自动把 `SupplyRequestRelay.dll` 及资源复制到：
    `D:\Users\wani1\Documents\Klei\OxygenNotIncluded\mods\Dev\SupplyRequestRelay`
 5. 启动缺氧，在 **Mods** 里启用“**更好的自动化清扫器供货系统**”，按提示重启游戏。
-
+6.使用ai工具辅助编译，bata版带有日志监控，不要在游戏里长时间游玩。1.0.0版没有日志监控可以安到游戏内游玩
 ### 使用命令行
 
 ```powershell
@@ -193,62 +177,14 @@ dotnet build 'E:\桌面\缺氧mod更好的自动化清扫器供货系统\本地m
 
 ---
 
-## 打包上传创意工坊
-
-运行：
-
-```powershell
-& 'E:\桌面\缺氧mod更好的自动化清扫器供货系统\本地mod\代码项目\打包.ps1'
-```
-
-会生成：
-
-```text
-代码项目\发布\SupplyRequestRelay\        ← 创意工坊上传这个文件夹里的内容
-代码项目\发布\SupplyRequestRelay.zip     ← 可直接发给别人
-```
-
-发布包包含：
-
-- `SupplyRequestRelay.dll`（Release 构建）
-- `mod.yaml`、`mod_info.yaml`、`preview.png`
-- `dish.png`、`icon_sweeper.png`、`icon_loader.png`、`icon_filter.png`
-- 存在时的 `translations\`、`anim\`、`fonts\`
-
-不包含：
-
-- 源码、`bin\`、`obj\`、`.vs\`
-- `游戏资源\`
-- 个人 `.docx`
-- 诊断日志文件
-
----
 
 ## 开源许可证与素材
 
 - **代码**：MIT 许可证，见 `LICENSE`。
 - **游戏素材**：缺氧的建筑贴图、游戏 DLL、名称等归 Klei Entertainment 所有，不在 MIT 许可范围内。
-- `资源项目\游戏资源\` 是从游戏提取的原始资源，**不要上传**；`.gitignore` 已排除。
 - `preview.png`、`dish.png`、`icon_*.png` 中使用的游戏建筑贴图仅作为 Mod 展示/素材使用，不纳入 MIT 代码许可。
 
 ---
-
-## 导出 GitHub 源码
-
-如果不用 Git，可运行：
-
-```powershell
-& 'E:\桌面\缺氧mod更好的自动化清扫器供货系统\本地mod\代码项目\导出GitHub.ps1'
-```
-
-会生成：
-
-```text
-代码项目\发布\GitHub源码\
-代码项目\发布\GitHub源码.zip
-```
-
-里面只包含源码、配置、文档和素材，排除 `bin`、`obj`、`.vs`、`发布`、`游戏资源` 和个人 `.docx`。
 
 如果使用 Git：
 
